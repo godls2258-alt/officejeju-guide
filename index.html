@@ -1,8 +1,10 @@
 <!doctype html>
 <html lang="ko">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>오피스제주 가이드</title>
+<title>사계점 스태프 가이드</title>
+<meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="오피스제주 사계점 노마드 스태프 워크 듀티 인수인계 가이드">
 
 <!-- 홈 화면 추가 (아이폰 앱처럼) -->
@@ -16,13 +18,6 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
 
-<!-- 기본 리셋 (세이프에어리어·숨김처리) -->
-<style>
-  :root{ color-scheme: light; padding-top: env(safe-area-inset-top,0px); padding-bottom: env(safe-area-inset-bottom,0px) }
-  body{ margin:0 }
-  img{ max-width:100% }
-  [hidden]{ display:none !important }
-</style>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,6 +40,8 @@
     --ok:#1f9d6b;          /* 완료 */
     --shadow:0 1px 2px rgba(23,40,43,.05), 0 6px 20px rgba(23,40,43,.06);
     --radius:16px;
+    --desk-1:#edeae2; --desk-2:#ddd9ce;   /* 데스크탑 '책상' 배경 */
+    --bezel:#1b1d22;                       /* 폰 베젤 */
     --font-display:"Gowun Dodum","Noto Sans KR",system-ui,sans-serif;
     --font-body:"Noto Sans KR",system-ui,-apple-system,sans-serif;
   }
@@ -56,6 +53,7 @@
       --citrus:#ffac4e; --citrus-soft:#2e2316;
       --warn:#ff6f64; --ok:#44c38a;
       --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+      --desk-1:#0a1011; --desk-2:#05090a; --bezel:#000;
       color-scheme:dark;
     }
   }
@@ -66,11 +64,13 @@
     --citrus:#ffac4e; --citrus-soft:#2e2316;
     --warn:#ff6f64; --ok:#44c38a;
     --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+    --desk-1:#0a1011; --desk-2:#05090a; --bezel:#000;
     color-scheme:dark;
   }
 
   *{box-sizing:border-box}
   body{background:var(--bg);color:var(--fg);font-family:var(--font-body);line-height:1.65;-webkit-font-smoothing:antialiased}
+  .device{display:contents}  /* 모바일: 프레임 없이 꽉 차게 (데스크탑에서만 폰 프레임) */
   .wrap{max-width:860px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
   h1,h2,h3{font-family:var(--font-display);font-weight:400;text-wrap:balance;margin:0}
   a{color:var(--sea)}
@@ -96,9 +96,8 @@
   .guide-top .wrap{padding-block:26px 16px}
   .guide-h1{font-size:clamp(24px,6vw,34px);line-height:1.2}
   .guide-sub{font-size:14.5px;color:var(--muted);margin:10px 0 0;max-width:46ch}
-  .nav2{display:flex;gap:6px;overflow-x:auto;margin-top:18px;-ms-overflow-style:none;scrollbar-width:none}
-  .nav2::-webkit-scrollbar{display:none}
-  .nav2 a{flex:0 0 auto;font-size:13px;text-decoration:none;color:var(--muted);padding:6px 13px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+  .nav2{display:flex;gap:6px;margin-top:18px}
+  .nav2 a{flex:1 1 0;min-width:0;text-align:center;font-size:13px;text-decoration:none;color:var(--muted);padding:7px 8px;border-radius:999px;background:var(--surface);border:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .nav2 a:hover{color:var(--fg);border-color:var(--muted)}
 
   /* ── 히어로 ── */
@@ -109,6 +108,9 @@
   .welcome{font-size:15.5px;color:var(--fg);margin:22px 0 0;line-height:1.75;max-width:40ch}
   .contact{margin:18px 0 0;font-size:14px;color:var(--muted);line-height:1.7}
   .contact a{font-weight:700;color:var(--sea);text-decoration:none;font-variant-numeric:tabular-nums;font-size:16px}
+  .app-tip{display:block;margin:0 auto;max-width:360px;font-size:12.5px;line-height:1.7;color:var(--sea);background:var(--sea-soft);border:1px solid color-mix(in srgb,var(--sea) 25%,transparent);border-radius:13px;padding:12px 15px;text-align:left}
+  .app-tip b{color:var(--fg)}
+  .app-tip-foot{margin-top:30px}
   .video-card{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:13px 15px;text-decoration:none;color:var(--fg);margin-top:22px}
   .video-card:hover{border-color:var(--sea)}
   .video-card .play{flex:0 0 auto;width:42px;height:42px;border-radius:50%;background:#ff0033;color:#fff;display:grid;place-items:center;font-size:15px;padding-left:3px}
@@ -142,10 +144,12 @@
   .duty-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
   .duty-body{padding:2px 16px 18px 16px;border-top:1px solid var(--line)}
 
-  .steps{margin:14px 0 0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:9px}
-  .steps li{position:relative;padding-left:32px;font-size:14.5px}
-  .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:-1px;width:21px;height:21px;border-radius:50%;background:var(--sea-soft);color:var(--sea);font-size:11.5px;font-weight:700;display:grid;place-items:center;font-family:var(--font-body)}
+  .steps{margin:15px 0 0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:13px}
+  .steps li{position:relative;padding-left:32px;font-size:14.5px;line-height:1.62}
+  .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;background:var(--sea-soft);color:var(--sea);font-size:11.5px;font-weight:700;display:grid;place-items:center;font-family:var(--font-body)}
   .steps li .warn{color:var(--warn);font-weight:700}
+  .steps li.warn-li{padding-left:0}
+  .steps li.warn-li::before{content:none}
   .tip{margin-top:13px;font-size:13.5px;color:var(--muted);background:var(--surface-2);border-radius:10px;padding:10px 13px}
   .tip b{color:var(--fg)}
 
@@ -174,8 +178,8 @@
   /* ── 자유 메모 / FAQ ── */
   .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 18px;margin-bottom:12px}
   .card h3{font-size:17px;margin-bottom:8px}
-  .card p{margin:0;font-size:14.5px;color:var(--fg)}
-  .card p + p{margin-top:9px}
+  .card p{margin:0;font-size:14.5px;line-height:1.65;color:var(--fg)}
+  .card p + p{margin-top:10px}
   .blank{color:var(--muted);font-style:italic}
   .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:6px}
   .info-grid div{background:var(--surface);padding:14px 15px}
@@ -201,7 +205,7 @@
 
   /* ── 스태프 안내 탭 콘텐츠 ── */
   .offer{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:9px}
-  .offer li{position:relative;padding-left:24px;font-size:14.5px}
+  .offer li{position:relative;padding-left:24px;font-size:14.5px;line-height:1.6}
   .offer li::before{content:"✔️";position:absolute;left:0;top:1px;font-size:13px}
   .prep-list{display:flex;flex-direction:column;gap:1px}
   .prep-item{display:flex;align-items:center;gap:11px;padding:10px 2px;cursor:pointer}
@@ -244,14 +248,50 @@
     .sec-note{font-size:13px}
     .grp-label{margin:18px 0 9px}
     .duty-title{font-size:15px}
-    .duty-body{padding:2px 14px 16px 14px}
-    .steps li{font-size:14px;padding-left:30px}
+    .duty-body{padding:2px 15px 18px 15px}
+    .steps{gap:14px}
+    .steps li{font-size:14px;padding-left:30px;line-height:1.66}
+    .offer li{line-height:1.62}
     .card{padding:16px 15px}
   }
 
+  /* ── 편집 모드 (로컬 file:// 에서만 노출) ── */
+  .ed-fab{position:fixed;right:16px;bottom:16px;z-index:50;display:none;align-items:center;gap:7px;font-family:var(--font-body);font-size:14px;font-weight:700;color:#fff;background:var(--citrus);border:none;border-radius:999px;padding:12px 18px;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer}
+  body.ed-on .ed-fab{display:none}
+  .ed-bar{position:fixed;left:0;right:0;bottom:0;z-index:55;display:none;gap:8px;align-items:center;justify-content:center;background:var(--fg);color:#fff;padding:10px 14px;padding-bottom:max(10px,env(safe-area-inset-bottom,0px))}
+  body.ed-on .ed-bar{display:flex}
+  .ed-bar .msg{font-size:12px;opacity:.85;margin-right:auto;line-height:1.4}
+  .ed-bar button{font-family:var(--font-body);font-size:13.5px;font-weight:700;border-radius:10px;padding:9px 13px;cursor:pointer;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;white-space:nowrap}
+  .ed-bar .primary{background:var(--citrus);border-color:var(--citrus)}
+  body.ed-on main{padding-bottom:72px}
+  body.ed-on [data-edit]{outline:1.5px dashed color-mix(in srgb,var(--citrus) 60%,transparent);outline-offset:3px;border-radius:4px;background:color-mix(in srgb,var(--citrus) 8%,transparent);cursor:text}
+  body.ed-on [data-edit]:focus{outline:2px solid var(--sea);background:color-mix(in srgb,var(--sea) 9%,transparent)}
+  .ed-fields{display:none;gap:10px;flex-wrap:wrap;margin:4px 0 14px;padding:12px;border:1px dashed var(--line);border-radius:12px;background:var(--surface-2)}
+  body.ed-on .ed-fields{display:flex}
+  .ed-fields label{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);font-weight:700}
+  .ed-box{min-width:60px;font-weight:400;color:var(--fg);font-size:14.5px}
+  .ed-del,.ed-addstep{display:none}
+  body.ed-on .steps li{display:flex;align-items:flex-start}
+  body.ed-on .e-txt{flex:1}
+  body.ed-on .ed-del{display:inline-grid;place-items:center;flex:0 0 auto;width:22px;height:22px;margin-left:8px;border-radius:50%;border:1px solid var(--warn);background:transparent;color:var(--warn);font-size:11px;cursor:pointer}
+  body.ed-on .ed-addstep{display:inline-block;margin-top:10px;font-family:var(--font-body);font-size:13px;font-weight:700;color:var(--sea);background:var(--sea-soft);border:1px dashed var(--sea);border-radius:10px;padding:8px 14px;cursor:pointer}
+  .ed-modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.5);padding:20px}
+  .ed-modal.open{display:flex}
+  .ed-modal .box{background:var(--surface);border-radius:16px;padding:18px;max-width:520px;width:100%;max-height:82vh;display:flex;flex-direction:column;gap:12px}
+  .ed-modal h3{font-size:16px}
+  .ed-modal p{font-size:13px;color:var(--muted);margin:0;line-height:1.6}
+  .ed-modal p b{color:var(--fg)}
+  .ed-modal textarea{width:100%;flex:1;min-height:150px;font-size:11px;font-family:ui-monospace,SFMono-Regular,monospace;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--surface-2);color:var(--fg)}
+  .ed-modal .row{display:flex;gap:8px;justify-content:flex-end}
+  .ed-modal button{font-family:var(--font-body);font-size:14px;font-weight:700;border-radius:10px;padding:10px 16px;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--fg)}
+  .ed-modal .primary{background:var(--sea);color:#fff;border-color:var(--sea)}
+
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+</head>
+<body>
 
+<div class="device">
 <header class="site-head">
   <div class="wrap">
     <span class="brand"><span class="dot"></span>오피스제주 사계점</span>
@@ -299,91 +339,340 @@
   </div>
 </main>
 
+<div class="wrap">
+  <p style="text-align:center;font-size:13px;color:var(--muted);margin:26px 0 0">📱 휴대폰 홈 화면에 추가해서 볼 수 있어요</p>
+</div>
+
 <footer>
   <div class="wrap">
     <span class="fdot"></span>
     <div>made by 해니블 · @haeniivel</div>
   </div>
 </footer>
+</div><!-- /.device -->
 
 <script>
-/* =========================================================================
-   ✏️  여기만 고치면 돼요 — 실제 듀티 내용으로 교체하세요.
-   - title : 할 일 이름
-   - time  : 예상 소요시간 (없으면 '' 로)
-   - steps : 상세 순서. 주의/경고는  {warn:'...'}  로 적으면 빨갛게 나와요.
-   - tip   : 꿀팁 한 줄 (없으면 지워도 됨)
-   - shots : 참고 사진 여러 장(번호 플로우). 각 칸 = {cap:'무슨 사진인지'}
-             실제 사진 넣을 땐 src 추가 →  {cap:'...', src:'파일명.jpg'}
-             영상이면  {cap:'...', kind:'video', src:'파일명.mp4'}
-             사진 1장만 넣고 싶으면 칸 하나만 두면 됨 → 크게 표시돼요
-   ========================================================================= */
+/* ╔═══════════════════════════════════════════════════════════════════════╗
+   ║  ✏️  편집 방법                                                         ║
+   ║   · 이 파일을 더블클릭해 열면(로컬) 우측 하단에 "✏️ 편집" 버튼이 떠요   ║
+   ║   · 글자를 눌러 수정 → 아래 "📋 내용 복사" → 해니블 Claude에게 붙여넣기 ║
+   ║   · 배포된 스태프용(https) 화면에는 편집 버튼이 보이지 않아요          ║
+   ║   · 사진 연결·교체(src)는 Claude가 담당                                ║
+   ╚═══════════════════════════════════════════════════════════════════════╝ */
 const SECTIONS = [
   {
-    id:"daily", title:"데일리 듀티", note:"", resettable:true,
-    groups:[
-      { label:"공유오피스 오픈 준비 (08:00~09:00)", items:[
-        { id:"d1", title:"커피머신 청소 & 원두·티백 채우기", time:"10분",
-          steps:["New Workers Coffee Bar 커피머신 찌꺼기 솔로 털기","찌꺼기는 일반쓰레기로 버리기 (일반쓰레기 80%↑ 차면 꺼내서 버리기)","원두(커피) 50% 이하면 채우기 — 왼쪽=일반 원두, 오른쪽=디카페인 원두 (아래 참고 사진)","티백(차) 30% 이하면 채우기",{warn:"커피·차가 1봉만 남았으면 대표님께 연락"}],
-          shots:[{cap:"커피머신 찌꺼기 솔로 터는 모습"},{cap:"찌꺼기 일반쓰레기에 버리기"},{cap:"원두 채우는 위치"},{cap:"티백 채우는 위치"}],
-          refs:{title:"참고 · 원두 종류 (왼쪽 / 오른쪽)", items:[{src:"beans-regular.jpg",label:"일반원두"},{src:"beans-decaf.jpg",label:"디카페인 원두"}]} },
-        { id:"d2", title:"빵 리필 & 잼·땅콩버터 확인", time:"5분",
-          steps:["냉동실에서 빵 꺼내 한 칸당 5~6개씩 세팅","재고관리: 오래된 건 오른쪽으로 옮기고, 새 빵은 왼쪽부터 넣기 (선입선출)","식빵 교체 후 2일 지난 건 남기지 말고 음식물 처리기에 버리기","음식물 처리기 사용: 뚜껑 열고 → 음식물 넣고 → 닫으면 끝",{warn:"처리기 뚜껑 고무 패킹이 조금 빠져 있어서 꾹 눌러 닫기 (안 그러면 냄새 날 수 있음)"},"잼은 15개 이상 배치 (부족하면 아래 상자에서 꺼내 놓기)",{warn:"잼은 박스 재고가 거의 없을 때, 땅콩버터는 1개 남았을 때 대표님께 연락"}],
-          shots:[{cap:"냉동실 식빵 위치"},{cap:"한 칸당 5~6개씩 세팅"},{cap:"재고관리 — 오래된 건 오른쪽, 새 건 왼쪽부터"},{cap:"음식물 처리기 패킹 꾹 눌러 닫기"},{cap:"잼·땅콩버터 배치 (아래 상자 위치)"}] },
-        { id:"d3", title:"설거지 및 건조 세팅", time:"15분",
-          steps:["트레이에 쌓인 컵·그릇 1차 세척(애벌)","식기세척기에 넣고 돌리기",{warn:"끝나면 식기세척기 꼭 전원 꺼주기"},"세척 끝난 그릇 건조기에 넣기","새 컵·그릇 꺼내서 세팅"],
-          shots:[{cap:"사용한 식기 모아놓는 트레이 (설거지 거리)",src:"tray-dirty.jpg"},{cap:"애벌 세척"},{cap:"식기세척기에 넣고 돌리기"},{cap:"끝나고 전원 끄기 버튼"},{cap:"건조기에 넣기"},{cap:"새 컵·그릇 세팅 완료"}] },
-        { id:"d5", title:"티슈 · 종이컵 세팅", time:"5분",
-          steps:["컵트레이 뒤 티슈(냅킨) 부족하면 채우기","종이컵 2종 부족하면 15개 정도 세팅 (여분은 부엌 가스버너쪽)","큰 종이컵 → 커피컵 옆에","작은 종이컵 → 정수기 위에"],
-          shots:[{cap:"티슈(냅킨) 보충 위치 (컵트레이 뒤)"},{cap:"종이컵 여분 위치 (부엌 가스버너쪽)",src:"cups-stock.jpg"},{cap:"큰 종이컵 — 커피컵 옆",src:"cup-large.jpg"},{cap:"작은 종이컵 — 정수기 위",src:"cup-small.jpg"}] },
-        { id:"d6", title:"상판 · 커피바 청소", time:"10분",
-          steps:["상판 위 티슈로 닦기","핸드청소기로 빵가루 정리",{warn:"핸드청소기 필터는 마른 상태만 비우기 — 젖은 건 만지지 말기"},"정수기 쪽 커피 자국도 닦기","빵통·토스터기 안 청소"],
-          shots:[{cap:"상판 티슈로 닦기"},{cap:"핸드청소기로 빵가루 정리"},{cap:"정수기 쪽 커피 자국 닦기"},{cap:"빵통·토스터기 안 청소"}] },
-        { id:"d7", title:"테이블 · 바닥 마무리 청소", time:"10분",
-          steps:["티슈 2장으로 전체 테이블 닦기","의자 똑바로 정리","비품 원위치","바닥 청소기 돌리기"],
-          shots:[{cap:"티슈 2장으로 전체 테이블"},{cap:"의자·비품 정리 완료"},{cap:"바닥 청소기"}] },
-        { id:"d8", title:"수건 정리 & 2·3층 비치", time:"5분",
-          steps:["수건 깔끔하게 개기","개킨 수건 2층·3층에 비치하면 끝"],
-          shots:[{cap:"수건 개는 모습"},{cap:"2층 수건 비치 위치"},{cap:"3층 수건 비치 위치"}] },
-      ]},
-      { label:"저녁 마감 (시간 자유 · 퇴근 전)", items:[
-        { id:"c1x", title:"설거지 & 잼나이프 물 세팅", time:"",
-          steps:["컵·접시·잼나이프 모으기","모은 것 설거지","잼나이프 담는 컵에 새 물 받아서 올려두기"],
-          shots:[{cap:"컵·접시·잼나이프 모은 모습"},{cap:"설거지"},{cap:"잼나이프 컵에 새 물 받아 세팅"}] },
-        { id:"c2x", title:"부족한 비품 채우기", time:"",
-          steps:["부족한 식기도구 채우기","잼 등 부족한 비품 채우기"] },
-        { id:"c3x", title:"수건 채우기 & 난방 확인", time:"",
-          steps:["수건 채워두기","난방 확인하면 끝!"],
-          shots:[{cap:"수건 채운 모습"},{cap:"난방 상태 확인"}] },
-      ]},
+    "id": "daily",
+    "title": "데일리 듀티",
+    "nav": "데일리",
+    "note": "",
+    "resettable": true,
+    "groups": [
+      {
+        "label": "공유오피스 오픈 준비 (08:00~09:00)",
+        "items": [
+          {
+            "id": "d1",
+            "title": "커피머신 청소 & 원두·티백 채우기",
+            "time": "10분",
+            "steps": [
+              "커피 머신 내부 청소",
+              "원두 찌꺼기 일반쓰레기로 버리기",
+              "커피원두 채우기 - 왼쪽: 일반, 오른쪽: 디카페인 (원두 종류 아래 사진 참고)",
+              "차 티백 채우기",
+              {
+                "warn": "커피·차가 1봉만 남았으면 대표님께 연락"
+              }
+            ],
+            "shots": [
+              {
+                "cap": "커피머신 여는 법 (상단 버튼 눌러서 열기)",
+                "src": "커피 머신 여는 법 (상단 버튼 눌려서 열어요).JPG"
+              },
+              {
+                "cap": "커피머신 내부청소\n(청소솔은 아래 캐비넷)",
+                "src": "커피머신 내부청소 (청소솔은 캐비넷에).JPG"
+              },
+              {
+                "cap": "찌꺼기 일반쓰레기에 버리기",
+                "src": "커피 찌꺼기 버리기 (일반쓰레기).jpg"
+              },
+              {
+                "cap": "원두 리필",
+                "src": "원두 채우기.JPG"
+              }
+            ],
+            "refs": {
+              "title": "참고 · 원두 종류 (왼쪽 / 오른쪽)",
+              "items": [
+                {
+                  "src": "beans-regular.jpg",
+                  "label": "일반원두"
+                },
+                {
+                  "src": "beans-decaf.jpg",
+                  "label": "디카페인 원두"
+                }
+              ]
+            }
+          },
+          {
+            "id": "d2",
+            "title": "빵 & 잼·땅콩버터 리필",
+            "time": "5분",
+            "steps": [
+              "냉동실에서 빵 꺼내서 리필하기",
+              "오래된 식빵은 음식물 처리기에 버리기",
+              "음식물 처리기 사용법: 뚜껑 열기 → 음식물 넣고 닫기",
+              {
+                "warn": "처리기 뚜껑 고무 패킹 제대로 확인하기"
+              },
+              "잼·땅콩버터 리필",
+              {
+                "warn": "잼·땅콩버터 재고 부족 시 대표님께 연락하기"
+              }
+            ],
+            "shots": [
+              {
+                "cap": "빵 보관함 확인",
+                "src": "식빵 보관함.JPG"
+              },
+              {
+                "cap": "냉동실 식빵 위치",
+                "src": "식빵 재고 - 냉동실.JPG"
+              },
+              {
+                "cap": "음식물 처리기",
+                "src": "음쓰 처리기.JPG"
+              },
+              {
+                "cap": "음식물 처리기 패킹 꾹 눌러 닫기",
+                "src": "음쓰처리기 고무패킹.jpg"
+              }
+            ]
+          },
+          {
+            "id": "d3",
+            "title": "설거지 및 건조 세팅",
+            "time": "15분",
+            "steps": [
+              "컵·그릇 1차 애벌 세척",
+              "식기세척기로 2차 세척 (작동법 아래 사진 참고)",
+              {
+                "warn": "끝나면 식기세척기 꼭 전원 꺼주기 (왼쪽 버튼)"
+              },
+              "세척 끝난 그릇 건조기에 넣기",
+              "새 컵·그릇 꺼내서 세팅"
+            ],
+            "shots": [
+              {
+                "cap": "사용한 식기 모아놓는 트레이 (설거지 거리)",
+                "src": "tray-dirty.jpg"
+              },
+              {
+                "cap": "1. 식기세척기 전원 켜기\n(왼쪽 전원 버튼)",
+                "src": "식기세척기 사용법1 (왼쪽 전원 버튼).JPG"
+              },
+              {
+                "cap": "2. 대기 버튼 켜고 그릇 넣기\n(오른쪽 대기 버튼)",
+                "src": "식기세척기 사용법 2 (오른쪽 대기 버튼).JPG"
+              }
+            ]
+          },
+          {
+            "id": "d5",
+            "title": "티슈 · 종이컵 세팅",
+            "time": "5분",
+            "steps": [
+              "티슈 리필 (재고: 캐비넷)",
+              "종이컵 2종 리필 (재고: 부엌 가스버너 쪽)",
+              "큰 종이컵 → 커피컵 옆",
+              "작은 종이컵 → 정수기 위"
+            ],
+            "shots": [
+              {
+                "cap": "종이컵 여분 위치 (부엌 가스버너 쪽)",
+                "src": "cups-stock.jpg"
+              },
+              {
+                "cap": "큰 종이컵 — 커피컵 옆",
+                "src": "cup-large.jpg"
+              },
+              {
+                "cap": "작은 종이컵 — 정수기 위",
+                "src": "cup-small.jpg"
+              }
+            ]
+          },
+          {
+            "id": "d6",
+            "title": "상판 · 커피바 청소",
+            "time": "10분",
+            "steps": [
+              "세탁기 위 행주 티슈 & 핸드청소기 준비",
+              "상판 위 티슈로 닦기",
+              "정수기 쪽 커피 자국 닦기",
+              "핸드청소기로 빵가루 정리 (커피바, 빵통, 토스터기 안 청소)",
+              {
+                "warn": "핸드청소기는 마른 부분만 청소하기 (젖은 부분 청소 시 필터 망가짐)"
+              }
+            ],
+            "shots": [
+              {
+                "cap": "세탁기 위 행주 티슈\n& 핸드 청소기 준비",
+                "src": "cloth-prep.jpg"
+              },
+              {
+                "cap": "상판 티슈로 닦기",
+                "src": "커피바 상판 청소.JPG"
+              },
+              {
+                "cap": "정수기 쪽 닦기 (온수 주의)",
+                "src": "정수기 닦기 (온수 주의).JPG"
+              },
+              {
+                "cap": "핸드청소기로 빵가루 정리",
+                "src": "핸드청소기로 빵 부스러기 청소.JPG"
+              }
+            ]
+          },
+          {
+            "id": "d7",
+            "title": "테이블 · 바닥 마무리 청소",
+            "time": "10분",
+            "steps": [
+              "행주 티슈로 테이블 전체 닦기",
+              "의자 정리",
+              "비품 원위치 (담요, 케이블 등)",
+              "바닥 청소기 돌리기 (위치: 분리수거실)"
+            ]
+          },
+          {
+            "id": "d8",
+            "title": "2층·3층 수건 세팅",
+            "time": "5분",
+            "steps": [
+              "한 층당 수건 위아래 10개씩 개서 세팅하기",
+              "갠 수건 2층·3층에 비치하면 끝"
+            ],
+            "shots": [
+              {
+                "cap": "수건 개는 모습",
+                "src": "수건 개기.JPG"
+              },
+              {
+                "cap": "2·3층 수건함",
+                "src": "2층,3층 수건함.JPG"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "저녁 마감 (시간 자유 · 퇴근 전)",
+        "items": [
+          {
+            "id": "c1x",
+            "title": "설거지 & 잼나이프 물 세팅",
+            "time": "",
+            "steps": [
+              "설거지 하기",
+              "잼나이프 담는 컵에 새 물 받아서 올려두기"
+            ],
+            "shots": [
+              {
+                "cap": "오른쪽 컵 새 물 받아 세팅",
+                "src": "사용한 잼 나이프.JPG"
+              }
+            ]
+          },
+          {
+            "id": "c2x",
+            "title": "부족한 비품 채우기",
+            "time": "",
+            "steps": [
+              "부족한 식기도구 & 비품 채우기"
+            ]
+          },
+          {
+            "id": "c3x",
+            "title": "수건 채우기 & 난방 확인",
+            "time": "",
+            "steps": [
+              "수건 채워두기",
+              "난방 전원 확인 (불은 안 꺼도 됨)"
+            ]
+          }
+        ]
+      }
     ]
   },
   {
-    id:"weekly", title:"위클리 듀티", note:"매주 정해진 요일에 하는 업무예요.", resettable:true,
-    groups:[
-      { label:"", items:[
-        { id:"wk1", title:"공용공간 청소 & 셋팅 (매주 수·목)", time:"",
-          steps:["복도 청소","창틀 티슈로 청소","수건함 정리·셋팅","런드리 라운지 청소·셋팅"],
-          shots:[{cap:"복도 청소"},{cap:"창틀 티슈로 청소"},{cap:"수건함 정리·셋팅"},{cap:"런드리 라운지 셋팅"}] },
-        { id:"wk2", title:"SNS·블로그 업로드 (주 1~2회 · 의무 X)", time:"",
-          steps:["SNS·블로그에 오피스 관련 내용 올리기 (경험담 등)","주 1~2회 / 의무는 아님"],
-          shots:[{cap:"업로드한 게시물 예시"}] },
-      ]},
+    "id": "weekly",
+    "title": "위클리 듀티",
+    "nav": "위클리",
+    "note": "매주 정해진 요일에 하는 업무",
+    "resettable": true,
+    "groups": [
+      {
+        "label": "",
+        "items": [
+          {
+            "id": "wk1",
+            "title": "공용공간 청소 & 세팅 (매주 수·목)",
+            "time": "",
+            "steps": [
+              "복도 청소",
+              "창틀 티슈로 청소",
+              "수건함 정리·세팅",
+              "런드리 라운지 청소·세팅"
+            ]
+          },
+          {
+            "id": "wk2",
+            "title": "SNS·블로그 업로드 (주 1~2회 · 의무 X)",
+            "time": "",
+            "steps": [
+              "SNS·블로그에 오피스 관련 내용 올리기 (경험담 등)",
+              "주 1~2회 / 의무는 아님"
+            ]
+          }
+        ]
+      }
     ]
   },
   {
-    id:"asneeded", title:"필요시 진행하는 업무", note:"정해진 듀티는 아니고, 필요할 때만 하는 일이에요.", resettable:false,
-    groups:[
-      { label:"", items:[
-        { id:"a1", title:"숙박 체크인 준비 & 이불커버 교체 지원", time:"필요시 · 11~15시",
-          steps:["숙박 체크인 준비","이불커버 교체 지원","보통 11~15시 사이에 진행"],
-          shots:[{cap:"체크인 준비"},{cap:"이불커버 교체"}] },
-        { id:"a2", title:"야간·주말 민원 대응", time:"필요시",
-          steps:["야간·주말에 들어오는 간단한 민원만 대응","예: 건전지·소모품 전달 등"],
-          shots:[{cap:"소모품 보관 위치"}] },
-      ]},
+    "id": "asneeded",
+    "title": "필요시 진행하는 업무",
+    "nav": "필요시",
+    "note": "정해진 듀티는 아니고, 필요할 때만 하는 일이에요.",
+    "resettable": false,
+    "groups": [
+      {
+        "label": "",
+        "items": [
+          {
+            "id": "a1",
+            "title": "숙박 체크인 준비 & 이불커버 교체 지원",
+            "time": "필요시 · 11~15시",
+            "steps": [
+              "숙박 체크인 준비",
+              "이불커버 교체 지원",
+              "보통 11~15시 사이에 진행"
+            ]
+          },
+          {
+            "id": "a2",
+            "title": "야간·주말 민원 대응",
+            "time": "필요시",
+            "steps": [
+              "야간·주말에 들어오는 간단한 민원만 대응",
+              "예: 건전지·소모품 전달 등"
+            ]
+          }
+        ]
+      }
     ]
-  },
+  }
 ];
 
 /* 자유 메모 섹션 (정적 — 편집기에서 직접 채우기) */
@@ -405,20 +694,23 @@ function saveChecks(ids){
 let CHECKS = loadChecks();
 
 function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
-function capText(s){ return esc(s).replace(/ +\(/g,'<br>('); }  // " (괄호)" → 줄바꿈 후 (괄호)
+function capText(s){ return esc(s).replace(/ +\(/g,'<br>(').replace(/\n/g,'<br>'); }  // " (괄호)" 및 줄바꿈(\n) → <br>
 
 function stepHTML(st){
-  if(typeof st==='object' && st.warn) return '<li><span class="warn">⚠ '+esc(st.warn)+'</span></li>';
-  return '<li>'+esc(st)+'</li>';
+  const id=arguments[1], idx=arguments[2];
+  const dl=(id!=null)?'<button class="ed-del" type="button" data-delstep data-id="'+id+'" data-idx="'+idx+'" title="이 단계 삭제">✕</button>':'';
+  if(typeof st==='object' && st.warn) return '<li class="warn-li"><span class="warn">⚠ <span class="e-txt" data-edit="warn" data-id="'+id+'" data-idx="'+idx+'">'+esc(st.warn)+'</span></span>'+dl+'</li>';
+  return '<li><span class="e-txt" data-edit="step" data-id="'+id+'" data-idx="'+idx+'">'+esc(st)+'</span>'+dl+'</li>';
 }
-function shotHTML(sh, n){
+function shotHTML(sh, n, id, idx){
+  const da=(id!=null)?' data-edit="cap" data-id="'+id+'" data-idx="'+idx+'"':'';
   if(sh.src){
     const tag = sh.kind==='video'
       ? '<video controls playsinline src="'+esc(sh.src)+'"></video>'
       : '<img loading="lazy" alt="'+esc(sh.cap||'')+'" src="'+esc(sh.src)+'">';
-    return '<figure class="shot filled"><span class="n">'+n+'</span>'+tag+(sh.cap?'<figcaption>'+capText(sh.cap)+'</figcaption>':'')+'</figure>';
+    return '<figure class="shot filled"><span class="n">'+n+'</span>'+tag+(sh.cap?'<figcaption'+da+'>'+capText(sh.cap)+'</figcaption>':'')+'</figure>';
   }
-  return '<figure class="shot"><span class="n">'+n+'</span><span class="cam">📷</span><span class="cap">'+capText(sh.cap||'사진')+'</span></figure>';
+  return '<figure class="shot"><span class="n">'+n+'</span><span class="cam">📷</span><span class="cap"'+da+'>'+capText(sh.cap||'사진')+'</span></figure>';
 }
 function refsHTML(it){
   if(!it.refs || !it.refs.items || !it.refs.items.length) return '';
@@ -430,8 +722,8 @@ function refsHTML(it){
 function photoHTML(it){
   let inner='';
   if(it.shots && it.shots.length){          // 신형: 사진 여러 장 플로우
-    const single = it.shots.length===1 ? ' single' : '';
-    inner += '<div class="photo-h">📷 참고 사진</div><div class="shots'+single+'">'+it.shots.map((s,i)=>shotHTML(s,i+1)).join('')+'</div>';
+    const single = '';   // 1장이어도 그리드 타일 크기로 통일
+    inner += '<div class="photo-h">📷 참고 사진</div><div class="shots'+single+'">'+it.shots.map((s,i)=>shotHTML(s,i+1,it.id,i)).join('')+'</div>';
   } else if(it.media && it.media.src){       // 구형: media 1개
     inner += '<div class="shots single">'+shotHTML(it.media,1)+'</div>';
   } else if(it.photo){                       // 구형: photo 힌트 (예시 섹션)
@@ -444,7 +736,7 @@ function dutyHTML(it){
   const checked = CHECKS[it.id] ? ' checked' : '';
   const doneCls = CHECKS[it.id] ? ' done' : '';
   const time = it.time ? '<span class="time">'+esc(it.time)+'</span>' : '';
-  const steps = (it.steps||[]).map(stepHTML).join('');
+  const steps = (it.steps||[]).map((st,i)=>stepHTML(st,it.id,i)).join('');
   const tip = it.tip ? '<div class="tip"><b>💡 TIP</b> '+esc(it.tip)+'</div>' : '';
   return (
     '<article class="duty'+doneCls+'" data-id="'+it.id+'">'+
@@ -455,7 +747,13 @@ function dutyHTML(it){
         '</button>'+
       '</div>'+
       '<div class="duty-body" hidden>'+
-        '<ol class="steps">'+steps+'</ol>'+tip+photoHTML(it)+
+        '<div class="ed-fields">'+
+          '<label>제목 <span class="ed-box e-txt" data-edit="title" data-id="'+it.id+'">'+esc(it.title)+'</span></label>'+
+          '<label>시간 <span class="ed-box e-txt" data-edit="time" data-id="'+it.id+'">'+esc(it.time||'')+'</span></label>'+
+        '</div>'+
+        '<ol class="steps">'+steps+'</ol>'+
+        '<button class="ed-addstep" type="button" data-addstep data-id="'+it.id+'">＋ 단계 추가</button>'+
+        tip+photoHTML(it)+
       '</div>'+
     '</article>'
   );
@@ -467,7 +765,7 @@ function render(){
     const items = sec.groups.flatMap(g=>g.items);
     html += '<section class="block" id="'+sec.id+'" data-section="'+sec.id+'">'+
       '<div class="sec-head"><h2>'+esc(sec.title)+'</h2>'+
-      '<span class="sec-note">'+esc(sec.note)+'</span>'+
+      '<span class="sec-note" data-edit="note" data-sec="'+sec.id+'">'+esc(sec.note)+'</span>'+
       '<span class="count" data-count="'+sec.id+'">0 / '+items.length+'</span></div>';
     sec.groups.forEach(g=>{
       if(g.label) html += '<div class="grp-label">'+esc(g.label)+'</div>';
@@ -495,7 +793,7 @@ function render(){
 
   // 네비 생성
   const nav = document.getElementById('navWrap');
-  nav.innerHTML = SECTIONS.map(s=>'<a href="#'+s.id+'">'+esc(s.title)+'</a>').join('')+'<a href="#feedback">개선 제안</a>';
+  nav.innerHTML = SECTIONS.map(s=>'<a href="#'+s.id+'">'+esc(s.nav||s.title)+'</a>').join('')+'<a href="#feedback">개선</a>';
 
   bind();
   initFeedback();
@@ -529,6 +827,7 @@ function bind(){
   // 토글
   APP.querySelectorAll('.duty-toggle').forEach(btn=>{
     btn.addEventListener('click',()=>{
+      if(document.body.classList.contains('ed-on')) return;   // 편집 중엔 접힘 방지
       const body = btn.closest('.duty').querySelector('.duty-body');
       const open = btn.getAttribute('aria-expanded')==='true';
       btn.setAttribute('aria-expanded', String(!open));
@@ -583,24 +882,47 @@ themeBtn.addEventListener('click',()=>{
   applyTheme(next);
 });
 
-/* =========================================================================
-   ✏️  스태프 안내 탭 — 아래 내용을 실제 소개로 교체하세요.
-   ========================================================================= */
+/* ╔═══════════════════════════════════════════════════════════════════════╗
+   ║  ✏️  스태프 안내 탭 내용 — 여기 " 큰따옴표 " 안 글자만 고치면 돼요       ║
+   ║     (t:"..." = 한 줄 내용 / bold:true = 굵게 / url:"..." = 블로그 링크)  ║
+   ╚═══════════════════════════════════════════════════════════════════════╝ */
 const INTRO_WHO = [
-  {t:"오피스제주 사계점에서 한달살기를 희망하는 리모트워커 / 디지털노마드 / 작가 / 대학원생 / 유연근무자 등"},
-  {t:"보름간 숙소와 오피스를 제공하고, 상주 Staff로서 노동력(Work Duty)을 제공받는 형태 (급여를 위한 근로형태 X)", bold:true},
-  {t:"보름간 사계점에서 숙박하는 조건, 1인실 사용 (친구·가족 숙박 불가)"},
+  {
+    "t": "오피스제주 사계점에서 한달살기를 희망하는 리모트워커 / 디지털노마드 / 작가 / 대학원생 / 유연근무자 등"
+  },
+  {
+    "t": "한달간 숙소와 오피스를 제공하고, 상주 스태프로서 노동력(Work Duty)을 제공받는 형태 (급여를 위한 근로형태 X)",
+    "bold": true
+  },
+  {
+    "t": "한달간 사계점에서 숙박하는 조건, 1인실 사용 (친구·가족 숙박 불가)"
+  }
 ];
 const INTRO_OFFER = [
-  {t:"스탠다드룸 1인실 1개월권 : 200만원 상당 (공용주방 이용 가능)"},
-  {t:"워크스페이스 1개월권 : 26만원 상당"},
-  {t:"워크듀티 외 개인업무 등 자유롭게 생활 가능", bold:true},
+  {
+    "t": "스탠다드룸 1인실 1개월권 : 200만원 상당 (공용주방 이용 가능)"
+  },
+  {
+    "t": "워크스페이스 1개월권 : 26만원 상당"
+  },
+  {
+    "t": "워크듀티 외 개인업무 등 자유롭게 생활 가능",
+    "bold": true
+  }
 ];
 const INTRO_ROOM = [
-  {t:"사계점 스탠다드룸 사용 (입실 전날 문자로 안내드립니다)"},
-  {t:"방 안에서 개인 업무 가능 (책상 · 식탁 · 침대 등 구비)"},
-  {t:"1층 공용주방 (냉장고 · 인덕션 · 식기 · 조리도구 · 전자레인지 · 양념 등) 구비 → 간단한 조리 가능"},
-  {t:"런더리 (세탁기 · 건조기) 사용 가능 (유료)"},
+  {
+    "t": "사계점 스탠다드룸 사용 (입실 전날 문자로 안내드립니다)"
+  },
+  {
+    "t": "방 안에서 개인 업무 가능 (책상 · 식탁 · 침대 등 구비)"
+  },
+  {
+    "t": "1층 공용주방 (냉장고 · 인덕션 · 식기 · 조리도구 · 전자레인지 · 양념 등) 구비 → 간단한 조리 가능"
+  },
+  {
+    "t": "런드리 (세탁기 · 건조기) 사용 가능 (유료)"
+  }
 ];
 const REVIEWS = [
   {label:"Nomad Staff 1기 김루피님 블로그", url:"https://blog.naver.com/loopykim_/222950651122"},
@@ -663,7 +985,7 @@ function renderPrep(){
   input.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); add(); } });
 }
 
-function liList(arr){ return arr.map(o=>'<li>'+(o.bold?'<strong>'+esc(o.t)+'</strong>':esc(o.t))+'</li>').join(''); }
+function liList(arr, key){ return arr.map((o,i)=>'<li><span class="e-txt" data-edit="intro" data-arr="'+key+'" data-idx="'+i+'">'+(o.bold?'<strong>'+esc(o.t)+'</strong>':esc(o.t))+'</span></li>').join(''); }
 
 function renderIntro(){
   const el=document.getElementById('introApp');
@@ -675,18 +997,18 @@ function renderIntro(){
   el.innerHTML =
     '<section class="block">'+
       '<div class="sec-head"><h2>Who is nomad staff?</h2></div>'+
-      '<div class="card"><ul class="offer">'+liList(INTRO_WHO)+'</ul></div>'+
+      '<div class="card"><ul class="offer">'+liList(INTRO_WHO,'who')+'</ul></div>'+
     '</section>'+
     '<section class="block">'+
       '<div class="sec-head"><h2>We offer..</h2></div>'+
-      '<div class="card"><ul class="offer">'+liList(INTRO_OFFER)+'</ul></div>'+
+      '<div class="card"><ul class="offer">'+liList(INTRO_OFFER,'offer')+'</ul></div>'+
     '</section>'+
     '<section class="block">'+
       '<div class="sec-head"><h2>Staff Room</h2></div>'+
-      '<div class="card"><ul class="offer">'+liList(INTRO_ROOM)+'</ul></div>'+
+      '<div class="card"><ul class="offer">'+liList(INTRO_ROOM,'room')+'</ul></div>'+
     '</section>'+
     '<section class="block">'+
-      '<div class="sec-head"><h2>준비물 체크리스트</h2><span class="sec-note">참고용입니다 · 나만의 준비물도 추가해보세요</span></div>'+
+      '<div class="sec-head"><h2>준비물 체크리스트</h2><span class="sec-note">참고용입니다</span></div>'+
       '<div class="card" id="prepCard"></div>'+
     '</section>'+
     '<section class="block">'+
@@ -718,9 +1040,69 @@ function initTabs(){
   applyView();
 }
 
+/* ===== ✏️ 편집 모드 (로컬 file:// 또는 ?edit 일 때만 노출 — 배포본엔 안 보임) ===== */
+const EDIT_ENABLED = location.protocol==='file:' || /[?&]edit\b/.test(location.search);
+const INTRO_MAP = {who:INTRO_WHO, offer:INTRO_OFFER, room:INTRO_ROOM};
+function findItem(id){ for(const s of SECTIONS){ for(const g of s.groups){ const it=g.items.find(x=>x.id===id); if(it) return it; } } return null; }
+function setEditable(on){
+  document.querySelectorAll('[data-edit]').forEach(el=>{
+    if(on) el.setAttribute('contenteditable','plaintext-only');
+    else el.removeAttribute('contenteditable');
+  });
+}
+function wb(el){
+  const f=el.dataset.edit, val=el.innerText;
+  if(f==='intro'){ const a=INTRO_MAP[el.dataset.arr]; if(a&&a[+el.dataset.idx]) a[+el.dataset.idx].t=val.trim(); return; }
+  if(f==='note'){ const s=SECTIONS.find(x=>x.id===el.dataset.sec); if(s) s.note=val.trim(); return; }
+  const it=findItem(el.dataset.id); if(!it) return;
+  const i=+el.dataset.idx;
+  if(f==='title'){ it.title=val.trim(); const h=document.querySelector('.duty[data-id="'+it.id+'"] .duty-title'); if(h) h.textContent=it.title; }
+  else if(f==='time'){ it.time=val.trim(); }
+  else if(f==='step'){ it.steps[i]=val.trim(); }
+  else if(f==='warn'){ it.steps[i]={warn:val.trim()}; }
+  else if(f==='cap'){ if(it.shots&&it.shots[i]) it.shots[i].cap=val.replace(/ /g,' ').replace(/\n+$/,''); }
+}
+function enterEdit(){
+  document.body.classList.add('ed-on');
+  document.querySelectorAll('.duty-body').forEach(b=>{ b.hidden=false; });
+  document.querySelectorAll('.duty-toggle').forEach(t=>t.setAttribute('aria-expanded','true'));
+  setEditable(true);
+}
+function exitEdit(){ document.body.classList.remove('ed-on'); setEditable(false); }
+function reRenderKeepEdit(){ render(); renderIntro(); if(document.body.classList.contains('ed-on')) enterEdit(); }
+function buildExport(){ return JSON.stringify({SECTIONS, WHO:INTRO_WHO, OFFER:INTRO_OFFER, ROOM:INTRO_ROOM}, null, 1); }
+function setupEdit(){
+  if(!EDIT_ENABLED) return;
+  const fab=document.createElement('button'); fab.className='ed-fab'; fab.type='button'; fab.textContent='✏️ 편집'; fab.style.display='flex';
+  const bar=document.createElement('div'); bar.className='ed-bar';
+  bar.innerHTML='<span class="msg">편집 중 · 글자를 눌러 고치세요</span><button type="button" class="primary" id="edCopy">📋 내용 복사</button><button type="button" id="edDone">편집 끝</button>';
+  const modal=document.createElement('div'); modal.className='ed-modal';
+  modal.innerHTML='<div class="box"><h3>변경 내용 복사</h3><p>아래 내용을 <b>전부 복사</b>해서 해니블 Claude에게 붙여넣기 하면, 반영하고 미리보기 올려드려요 :)</p><textarea id="edOut" readonly></textarea><div class="row"><button type="button" id="edClose">닫기</button><button type="button" class="primary" id="edDoCopy">복사하기</button></div></div>';
+  document.body.append(fab,bar,modal);
+  fab.addEventListener('click',enterEdit);
+  document.getElementById('edDone').addEventListener('click',exitEdit);
+  document.addEventListener('input',e=>{ const el=e.target.closest&&e.target.closest('[data-edit]'); if(el&&document.body.classList.contains('ed-on')) wb(el); });
+  document.addEventListener('click',e=>{
+    if(!document.body.classList.contains('ed-on')) return;
+    const add=e.target.closest('[data-addstep]');
+    if(add){ const it=findItem(add.dataset.id); if(it){ (it.steps=it.steps||[]).push('새 단계 (여기에 입력)'); reRenderKeepEdit(); } return; }
+    const del=e.target.closest('[data-delstep]');
+    if(del){ const it=findItem(del.dataset.id); if(it&&it.steps){ it.steps.splice(+del.dataset.idx,1); reRenderKeepEdit(); } return; }
+  });
+  const modalEl=modal;
+  document.getElementById('edCopy').addEventListener('click',()=>{ document.getElementById('edOut').value=buildExport(); modalEl.classList.add('open'); });
+  document.getElementById('edClose').addEventListener('click',()=>modalEl.classList.remove('open'));
+  document.getElementById('edDoCopy').addEventListener('click',async()=>{
+    const ta=document.getElementById('edOut'); let ok=false;
+    try{ await navigator.clipboard.writeText(ta.value); ok=true; }catch(e){ try{ ta.focus(); ta.select(); ok=document.execCommand('copy'); }catch(_){ } }
+    const b=document.getElementById('edDoCopy'); b.textContent= ok?'복사됐어요 ✔':'길게 눌러 복사'; setTimeout(()=>{ b.textContent='복사하기'; },1800);
+  });
+}
+
 render();
 renderIntro();
 initTabs();
+setupEdit();
 </script>
-
+</body>
 </html>
